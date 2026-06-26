@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARI Photo Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: Arial, Helvetica, sans-serif; background: #061f3d; color: white; }
+    .slideshow { position: fixed; inset: 0; background: #061f3d; }
+    .slideshow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); animation: fade 70s infinite; }
+    .slideshow img:nth-child(1) { animation-delay: 0s; }
+    .slideshow img:nth-child(2) { animation-delay: 5s; }
+    .slideshow img:nth-child(3) { animation-delay: 10s; }
+    .slideshow img:nth-child(4) { animation-delay: 15s; }
+    .slideshow img:nth-child(5) { animation-delay: 20s; }
+    .slideshow img:nth-child(6) { animation-delay: 25s; }
+    .slideshow img:nth-child(7) { animation-delay: 30s; }
+    .slideshow img:nth-child(8) { animation-delay: 35s; }
+    .slideshow img:nth-child(9) { animation-delay: 40s; }
+    .slideshow img:nth-child(10) { animation-delay: 45s; }
+    .slideshow img:nth-child(11) { animation-delay: 50s; }
+    .slideshow img:nth-child(12) { animation-delay: 55s; }
+    .slideshow img:nth-child(13) { animation-delay: 60s; }
+    .slideshow img:nth-child(14) { animation-delay: 65s; }
+
+    @keyframes fade {
+      0% { opacity: 0; transform: scale(1.04); }
+      5% { opacity: 1; }
+      18% { opacity: 1; }
+      24% { opacity: 0; transform: scale(1.10); }
+      100% { opacity: 0; }
+    }
+    .overlay { position: fixed; inset: 0; background: linear-gradient(0deg, rgba(3,21,43,.82), rgba(3,21,43,.05) 42%, rgba(3,21,43,.35)); }
+    .top { position: fixed; left: 30px; right: 30px; top: 26px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.9); color: #06264a; border-radius: 999px; padding: 12px 20px 12px 14px; box-shadow: 0 20px 60px rgba(0,0,0,.22); }
+    .brand img { width: 70px; height: 70px; object-fit: contain; border-radius: 50%; }
+    .brand small { display: block; text-transform: uppercase; letter-spacing: .16em; color: #0f7588; font-weight: 900; font-size: 12px; margin-bottom: 5px; }
+    .brand strong { display: block; font-size: 23px; line-height: 1; letter-spacing: -.03em; font-weight: 900; }
+    .home { background: rgba(255,255,255,.18); color: white; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; padding: 15px 20px; text-decoration: none; font-weight: 900; backdrop-filter: blur(14px); }
+    .caption { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 2; background: rgba(4,34,66,.88); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(14px); border-radius: 999px; padding: 18px 28px; font-size: 24px; font-weight: 900; box-shadow: 0 22px 60px rgba(0,0,0,.22); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="slideshow">
+    <img src="assets/DSC_0045.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0867_4_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/071423_PW_DSC01659_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/060622_RL_DSC_1765_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/embryo_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0119.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0922.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_1030.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0867_3_1_.JPG" alt="ARI aquaculture photo">
+<img src="assets/DSC_0497_1_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0456_1_1_.JPG" alt="ARI aquaculture photo">
+<img src="assets/DSC_0314_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/199_1_.jpeg" alt="ARI aquaculture photo">
+<img src="assets/DSC_0921_1_.jpeg" alt="ARI aquaculture photo">
+  </div>
+  <div class="overlay"></div>
+  <div class="top">
+    <div class="brand"><img src="assets/ARI_Logo.png" alt="ARI logo"><div><small>University of Maine</small><strong>Photo Gallery</strong></div></div>
+    <a class="home" href="index.html">← Main Menu</a>
+  </div>
+  <div class="caption">Aquaculture research, fieldwork, students, and Maine’s working waterfront</div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARI Touchscreen Exhibit</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #061f3d;
+      color: white;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #061f3d;
+    }
+
+    .background img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      animation: bgFade 60s infinite;
+      filter: saturate(1.05) contrast(1.03);
+    }
+
+    .background img:nth-child(1) { animation-delay: 0s; }
+    .background img:nth-child(2) { animation-delay: 10s; }
+    .background img:nth-child(3) { animation-delay: 20s; }
+    .background img:nth-child(4) { animation-delay: 30s; }
+    .background img:nth-child(5) { animation-delay: 40s; }
+    .background img:nth-child(6) { animation-delay: 50s; }
+
+    @keyframes bgFade {
+      0% { opacity: 0; transform: scale(1.04); }
+      8% { opacity: 1; }
+      20% { opacity: 1; }
+      30% { opacity: 0; transform: scale(1.10); }
+      100% { opacity: 0; }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(3, 21, 43, .82), rgba(3, 21, 43, .44), rgba(3, 21, 43, .82)),
+        linear-gradient(0deg, rgba(3, 21, 43, .86), rgba(3, 21, 43, .05) 52%, rgba(3, 21, 43, .42));
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      padding: 30px 44px 28px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,.88);
+      color: #06264a;
+      border-radius: 999px;
+      padding: 12px 22px 12px 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #0f7588;
+      font-weight: 900;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -.03em;
+      font-weight: 900;
+    }
+
+    .touch-hint {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.32);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 15px 20px;
+      font-weight: 800;
+      color: rgba(255,255,255,.9);
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: 34px;
+      min-height: 0;
+    }
+
+    .intro {
+      max-width: 680px;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 11px 16px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(54px, 7vw, 102px);
+      line-height: .9;
+      letter-spacing: -.07em;
+      text-shadow: 0 18px 50px rgba(0,0,0,.38);
+    }
+
+    .intro p {
+      margin: 22px 0 0;
+      font-size: clamp(20px, 2vw, 28px);
+      line-height: 1.28;
+      color: rgba(255,255,255,.82);
+      text-shadow: 0 12px 38px rgba(0,0,0,.38);
+      max-width: 640px;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .tile {
+      min-height: 162px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.9);
+      color: #06264a;
+      text-decoration: none;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 22px 70px rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.82);
+      touch-action: manipulation;
+      transition: transform .12s ease, background .12s ease;
+    }
+
+    .tile:active {
+      transform: scale(.975);
+      background: white;
+    }
+
+    .tile .icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: #e8f4f8;
+      color: #063b71;
+    }
+
+    .tile svg {
+      width: 42px;
+      height: 42px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tile h2 {
+      margin: 0 0 7px;
+      font-size: clamp(25px, 2.4vw, 34px);
+      line-height: 1;
+      letter-spacing: -.04em;
+      font-weight: 900;
+    }
+
+    .tile p {
+      margin: 0;
+      color: #4f6977;
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .ask {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: rgba(4, 34, 66, .88);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 18px 24px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.22);
+      text-align: center;
+      font-size: clamp(22px, 2vw, 30px);
+      font-weight: 800;
+      color: white;
+    }
+
+    .ask strong {
+      color: #69c8ff;
+    }
+
+    .ask svg {
+      width: 52px;
+      height: 52px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 1050px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+      .intro {
+        display: none;
+      }
+      .tiles {
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+      .page {
+        height: auto;
+        min-height: 100vh;
+        padding: 18px;
+      }
+      header {
+        display: block;
+      }
+      .touch-hint {
+        display: none;
+      }
+      .tiles {
+        grid-template-columns: 1fr;
+      }
+      .tile {
+        min-height: 142px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background">
+    <img src="assets/DSC_0045.jpeg" alt="">
+    <img src="assets/DSC_0867_4_.jpeg" alt="">
+    <img src="assets/071423_PW_DSC01659_1_.jpeg" alt="">
+    <img src="assets/060622_RL_DSC_1765_1_.jpeg" alt="">
+    <img src="assets/embryo_1_.jpeg" alt="">
+    <img src="assets/DSC_0119.jpeg" alt="">
+  </div>
+  <div class="overlay"></div>
+
+  <main class="page">
+    <header>
+      <div class="brand">
+        <img src="assets/ARI_Logo.png" alt="Aquaculture Research Institute logo">
+        <div>
+          <small>University of Maine</small>
+          <strong>Aquaculture Research Institute</strong>
+        </div>
+      </div>
+      <div class="touch-hint">Touch any button to explore</div>
+    </header>
+
+    <section class="main">
+      <div class="intro">
+        <div class="kicker">Interactive Exhibit</div>
+        <h1>Explore Maine’s Blue Economy</h1>
+        <p>Discover aquaculture research, fieldwork, student experiences, videos, and stories from the University of Maine.</p>
+      </div>
+
+      <div class="tiles">
+        <a class="tile" href="https://www.youtube.com/watch?v=n-QTzaOEegQ" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div><h2>Watch ARI</h2><p>See research and fieldwork in action.</p></div>
+        </a>
+
+        <a class="tile" href="shorts.html">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M4 7l3-4h4L8 7"/><path d="M11 7l3-4h4l-3 4"/><path d="M10 11l5 3-5 3z"/></svg>
+          </div>
+          <div><h2>ARI Shorts</h2><p>Choose from short video clips.</p></div>
+        </a>
+
+        <a class="tile" href="https://umaine.edu/aquaculture/issr-lab-page/" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22c0-8 5-13 9-16-7 1-12 5-14 12"/><path d="M12 22c0-7-4-11-9-14 1 7 4 12 9 14z"/></svg>
+          </div>
+          <div><h2>Seaweed Research</h2><p>Explore kelp and seaweed science.</p></div>
+        </a>
+
+        <a class="tile" href="https://open.spotify.com/show/1G2Rj0mu8khn5IIXr8Y5R3?si=6ca01289b6cd448e" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
+          </div>
+          <div><h2>Salty Talks</h2><p>Listen to ARI’s aquaculture podcast.</p></div>
+        </a>
+
+        <a class="tile" href="https://umaine.edu/aquaculture/timeline/" target="_blank" rel="noopener">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M7 3v4"/><path d="M17 3v4"/><path d="M4 8h16"/><path d="M5 5h14v16H5z"/><path d="M8 12h3"/><path d="M13 12h3"/><path d="M8 16h3"/></svg>
+          </div>
+          <div><h2>Timeline</h2><p>Explore ARI’s interactive history.</p></div>
+        </a>
+
+        <a class="tile" href="gallery.html">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div><h2>Photo Gallery</h2><p>Browse fieldwork, labs, boats, and students.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="ask">
+      <svg viewBox="0 0 24 24"><path d="M4 14c0-4 3-7 8-7s8 3 8 7v3a2 2 0 0 1-2 2h-2v-5H8v5H6a2 2 0 0 1-2-2z"/><path d="M8 14c0-2 1.5-4 4-4s4 2 4 4"/></svg>
+      <span>Ask us about our <strong>Virtual Reality experiences</strong>.</span>
+    </footer>
+  </main>
+</body>
+</html>
